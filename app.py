@@ -3,8 +3,10 @@ from google import genai
 from google.genai import types
 
 # 1. Configuración visual de la página
-st.set_page_config(page_title="Asistente 24/7 - Balticasa (Demo)", page_icon="🏡")
-st.title("🏡 Asistente Virtual 24/7 — Balticasa")
+# 1. Configuración visual de la página
+st.set_page_config(page_title="Asistente 365 - Balticasa (Demo)", page_icon="logo.png")
+st.image("logo.png", width=220)
+st.title("Asistente Virtual 365 — Balticasa")
 st.caption("Demo funcional anti-alucinaciones conectada al catálogo oficial.")
 
 # 2. Cargar el catálogo desde el archivo CSV
@@ -38,7 +40,7 @@ client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 # 5. Guardar el historial del chat en memoria
 if "mensajes" not in st.session_state:
     st.session_state.mensajes = [
-        {"role": "assistant", "content": "¡Hola! Soy el asistente 24/7 de Balticasa. ¿Buscas una casa de madera, cabaña, garaje, pérgola o quiosco? Dime qué tienes en mente y te ayudo al instante."}
+        {"role": "assistant", "content": "¡Hola! Soy el asistente 365 de Balticasa. ¿Buscas una casa de madera, cabaña, garaje, pérgola o quiosco? Dime qué tienes en mente y te ayudo al instante."}
     ]
 
 # Mostrar mensajes anteriores en pantalla
@@ -55,7 +57,7 @@ if pregunta := st.chat_input("Ej: ¿Qué casas tenéis por menos de 35.000 €?"
 
     # Preparar historial para la IA
     historial = []
-    for m in st.session_state.mensajes:
+    for m in st.session_state.mensajes[1:]:
         rol_gemini = "user" if m["role"] == "user" else "model"
         historial.append(types.Content(role=rol_gemini, parts=[types.Part.from_text(text=m["content"])]))
 
