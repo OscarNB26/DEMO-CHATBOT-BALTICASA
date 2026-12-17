@@ -65,7 +65,7 @@ if pregunta := st.chat_input("Ej: ¿Qué casas tenéis por menos de 35.000 €?"
     with st.chat_message("assistant"):
         with st.spinner("Consultando catálogo oficial..."):
             respuesta = client.models.generate_content(
-                model="gemini-2.5-flash-lite",
+                model="gemini-3.5-flash-lite",
                 contents=historial,
                 config=types.GenerateContentConfig(
                     system_instruction=INSTRUCCIONES,
